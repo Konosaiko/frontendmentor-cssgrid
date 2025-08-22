@@ -1,5 +1,6 @@
 const container = document.getElementById('cards-container');
 const filterBtns = document.querySelectorAll('.filter-btn');
+const themeIcon = document.getElementById('theme-icon');
 const toggleBtn = document.getElementById('theme-toggle');
 const body = document.body;
 
@@ -68,6 +69,7 @@ fetch('./data.json')
         data.forEach(createCard);
         const defaultBtn = document.querySelector('.filter-btn[data-filter="all"]');
         defaultBtn.classList.add('active');
+        defaultBtn.click();
     })
     .catch(error => console.error("Erreur:", error));
 
@@ -75,9 +77,10 @@ fetch('./data.json')
     toggleBtn.addEventListener('click', () => {
         body.classList.toggle('dark-theme');
     
-        if (body.classList.contains('dark-theme')) {
-            localStorage.setItem('theme', 'dark');
-        } else {
-            localStorage.setItem('theme', 'light');
-        }
+        const isDark = body.classList.contains('dark-theme');
+        themeIcon.src = isDark 
+            ? "assets/images/icon-sun.svg" 
+            : "assets/images/icon-moon.svg";
+    
+        localStorage.setItem('theme', isDark ? 'dark' : 'light');
     });

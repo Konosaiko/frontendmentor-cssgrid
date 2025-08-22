@@ -35,12 +35,12 @@ body.dark-theme {
 
 @font-face {
     font-family: NotoSans;
-    src: url(/assets/fonts/NotoSans-VariableFont_wdth\,wght.ttf) format('truetype');
+    src: url(/assets/fonts/NotoSans-VariableFont.ttf) format('truetype');
 }
 
 @font-face {
     font-family: NotoSansItalic;
-    src: url(/assets/fonts/NotoSans-Italic-VariableFont_wdth\,wght.ttf) format('truetype');
+    src: url(/assets/fonts/NotoSans-Italic-VariableFont.ttf) format('truetype');
 }
 
 
@@ -71,22 +71,21 @@ header {
     border-radius: 15px;
 }
 
-header>svg{
-   color: var(--text-color);
-}
+
 
 header>button {
     padding: 1em;
     background-color: var(--button-bg);
     border: var(--button-border);
     border-radius: 8px;
-    fill: var(--text-color);
+    
     
 }
 
 header>button:hover {
-    background-color: var(--Neutral-900);
+    background-color: var(--Neutral-600);
     cursor: pointer;
+    
 }
 
 
